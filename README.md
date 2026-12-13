@@ -152,6 +152,10 @@ Expanded options + audio device selection
 
 ![control center](./screenshots/control_center.webp)
 
+#### Hardware monitors
+RAM, CPU and dGPU
+![hardware monitors](./screenshots/hardware_monitors.webp)
+
 #### Lockscreen
 ![lockscreen](./screenshots/lockscreen.webp)
 
