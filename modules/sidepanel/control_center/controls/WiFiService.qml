@@ -5,7 +5,7 @@ import Quickshell.Networking
 
 Singleton {
     property WifiDevice device: Networking.devices?.values.filter(d => d.type == DeviceType.Wifi)[0] || null
-    property string name: device?.networks?.values[1]?.name || "Wi-Fi"
+    property string name: device?.networks?.values[0]?.name || "Wi-Fi"
     property int state: device?.state || ConnectionState.Disconnected
 
     function toggle() {

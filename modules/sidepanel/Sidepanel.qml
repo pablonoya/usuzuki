@@ -63,7 +63,7 @@ PanelWindow {
                 item: controlCenter
             },
             Region {
-                item: mediaDock
+                item: mediaPanel
             },
             Region {
                 item: notificationCenter
