@@ -16,9 +16,6 @@ Loader {
     sourceComponent: Component {
         Rectangle {
             id: mediabar
-            property MprisPlayer player
-            property color background: Theme.background
-            property color foreground: Theme.foreground
             visible: player.canPlay
             implicitWidth: row.implicitWidth + 8
             implicitHeight: 28
@@ -26,6 +23,9 @@ Loader {
             color: mediabar.background
             border.width: 2
             border.color: mediabar.foreground
+            property MprisPlayer player
+            property color background: Theme.background
+            property color foreground: Theme.foreground
 
             RowLayout {
                 id: row
@@ -103,8 +103,10 @@ Loader {
 
                     onCurrentIndexChanged: {
                         const currentPlayer = Mpris.players.values[tabs.currentIndex]
-                        if (!currentPlayer)
-                            return
+
+                        if (!currentPlayer && Mpris.players.values.length > 0)
+                            currentPlayer = Mpris.players.values.length[0]
+
                         mediabar.player = currentPlayer
                         console.info('mediabar idx changed', currentPlayer.dbusName)
 

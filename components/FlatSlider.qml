@@ -1,5 +1,5 @@
-import QtQuick.Controls
 import QtQuick
+import QtQuick.Controls.Basic
 
 import qs.theme
 
@@ -7,6 +7,7 @@ Slider {
     id: slider
     from: 0
     to: 100
+    padding: 0
 
     property color bg
     property color handleBorderColor: Theme.black
@@ -20,9 +21,9 @@ Slider {
         height: 8
         radius: height / 2
         color: {
-            let Qcolor = Qt.color(slider.bg);
-            Qcolor.a = 0.5;
-            return Qcolor;
+            let Qcolor = Qt.color(slider.bg)
+            Qcolor.a = 0.5
+            return Qcolor
         }
 
         Rectangle {
@@ -44,6 +45,18 @@ Slider {
             color: slider.handleBorderColor
             width: 2
         }
+
+        Behavior on implicitHeight {
+            NumberAnimation {
+                duration: 50
+            }
+        }
+
+        Behavior on implicitWidth {
+            NumberAnimation {
+                duration: 100
+            }
+        }
     }
 
     Rectangle {
@@ -62,16 +75,16 @@ Slider {
 
         onHoveredChanged: {
             if (containsMouse) {
-                slider.handle.implicitWidth = 22;
-                slider.handle.implicitHeight = 22;
+                slider.handle.implicitWidth = 22
+                slider.handle.implicitHeight = 22
             } else {
-                slider.handle.implicitWidth = 20;
-                slider.handle.implicitHeight = 20;
+                slider.handle.implicitWidth = 20
+                slider.handle.implicitHeight = 20
             }
         }
 
         onPressed: mouse => {
-            mouse.accepted = false;
+            mouse.accepted = false
         }
 
         onWheel: event => slider.onWheel(event)
