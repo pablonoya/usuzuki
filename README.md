@@ -52,7 +52,7 @@ Install dependencies
 pikaur -S --needed \
 quickshell qt6-declarative qt6-svg \
 hyprland hyprshutdown \
-pipewire wireplumber networkmanager network-manager-applet bluez upower \
+pipewire wireplumber networkmanager network-manager-applet bluez blueman upower \
 brightnessctl jq curl \
 otf-manrope ttf-material-symbols-variable ttf-jetbrains-mono-nerd
 
@@ -154,6 +154,7 @@ Expanded options + audio device selection
 
 #### Hardware monitors
 RAM, CPU and dGPU
+
 ![hardware monitors](./screenshots/hardware_monitors.webp)
 
 #### Lockscreen
